@@ -58,6 +58,12 @@ html {
   color-scheme: dark;
 }
 
+/* Nothing wider than the screen makes the page scroll sideways (clip, unlike hidden, keeps sticky/fixed working) */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Inline SVG icons (paths from Font Awesome Free 6.5.2, CC BY 4.0):
    sized like the old icon font, 1em tall and the colour of the text */
 .icon {
@@ -324,6 +330,10 @@ html {
   }
 }
 
+.hero-scroll:is(:hover, :focus-visible) .hero-scroll__flap {
+  animation-play-state: paused;
+}
+
 @keyframes hero-scroll-flap {
   0% {
     transform: rotateX(0deg);
@@ -501,7 +511,7 @@ html {
   font: inherit;
 }
 
-.gallery-category-link[aria-current="page"] {
+.gallery-category-link[aria-current] {
   color: var(--white);
   font-weight: 700;
   opacity: 1;
@@ -785,7 +795,8 @@ html.snap { scroll-snap-type: y proximity; }
 }
 
 .footer-substack__form input:focus-visible {
-  outline: none;
+  outline: 2px solid var(--nav-active); /* visible keyboard focus, not just the border colour */
+  outline-offset: 2px;
   background-image: none;
   background-repeat: no-repeat;
   background-position: bottom;
@@ -798,8 +809,10 @@ html.snap { scroll-snap-type: y proximity; }
 }
 
 .footer-substack__form button:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--grey);
   cursor: wait;
-  opacity: 0.75;
 }
 
 .footer-substack__message {
@@ -1160,7 +1173,7 @@ html.snap { scroll-snap-type: y proximity; }
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.contact-submit:hover {
+.contact-submit:hover:not(:disabled) {
   background: var(--white);
   color: #080808;
 }
@@ -1171,8 +1184,10 @@ html.snap { scroll-snap-type: y proximity; }
 }
 
 .contact-submit:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--grey);
   cursor: wait;
-  opacity: 0.7;
 }
 
 .contact-form[hidden] {
@@ -1534,7 +1549,7 @@ html.snap { scroll-snap-type: y proximity; }
 .service-card {
   --service-title-size: var(--fs-md);
   display: grid;
-  grid-template-rows: auto 0fr;
+  grid-template-rows: auto 1fr; /* open without JS; .js-services (added by the page script) collapses it */
   padding: 1rem clamp(1rem, 3vw, 2rem);
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 1rem;
@@ -1595,6 +1610,13 @@ html.snap { scroll-snap-type: y proximity; }
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
   padding-block-start: 1rem;
+}
+
+.js-services .service-card {
+  grid-template-rows: auto 0fr;
+}
+
+.js-services .service-card__details-inner {
   opacity: 0;
   transform: translateY(-0.4rem);
 }
@@ -1872,4 +1894,21 @@ html.snap { scroll-snap-type: y proximity; }
   .footer-substack__form button {
     transition: none;
   }
+}
+
+/* Pressed state: a short, instant response while a control is held down */
+.contact-submit:active:not(:disabled),
+.footer-substack__form button:active:not(:disabled),
+.hero-pause:active,
+.service-card__trigger:active {
+  transform: translateY(1px);
+}
+
+.site-nav a:active,
+.gallery-category-link:active,
+.footer-contact__enquiries:active,
+.service-card__link:active,
+.hero-scroll:active,
+.gallery-card__button:active img {
+  opacity: 0.7;
 }

@@ -19,6 +19,22 @@
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to content</a>
   <!-- ===== Header / main navigation (components/navbar.html) ===== -->
   <div id="site-navbar"></div>
+  <!-- Without JavaScript the shared navbar/footer can't load: a plain version of each -->
+  <noscript>
+    <header class="header">
+      <nav class="site-nav site-container" aria-label="Main navigation">
+        <a class="site-nav__home-link" href="index.html#top" aria-label="Home">
+          <img width="1137" height="352" class="site-nav__home-icon" src="assets/images/logo-sanfelicestudio.svg" alt="" aria-hidden="true">
+        </a>
+        <div class="nav-links">
+          <a href="aboutme.html">The Artist</a>
+          <a href="index.html#work">Gallery</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+          <a href="https://www.instagram.com/sanfelicecaio/" rel="noopener">Instagram</a>
+        </div>
+      </nav>
+    </header>
+  </noscript>
 
   <!-- ===== Main content ===== -->
   <main id="main" class="contact-page-main position-relative">
@@ -172,6 +188,13 @@
 
   <!-- ===== Footer (components/footer.html) ===== -->
   <div id="site-footer"></div>
+  <noscript>
+    <footer class="site-footer">
+      <div class="site-container">
+        <p class="footer-copyright"><a href="contact.html">Enquiries</a> · © 2026, Caio Sanfelice, all images are subjected to copyright</p>
+      </div>
+    </footer>
+  </noscript>
   <!-- Bootstrap 5.3.9 JS bundle: runs the Modal component used by the "How did you hear about us?" pop-up -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <!-- Page script -->

@@ -30,6 +30,22 @@
 
 <!-- ===== Header / main navigation (components/navbar.html) ===== -->
 <div id="site-navbar"></div>
+<!-- Without JavaScript the shared navbar/footer can't load: a plain version of each -->
+<noscript>
+  <header class="header">
+    <nav class="site-nav site-container" aria-label="Main navigation">
+      <a class="site-nav__home-link" href="index.html#top" aria-label="Home">
+        <img width="1137" height="352" class="site-nav__home-icon" src="assets/images/logo-sanfelicestudio.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="nav-links">
+        <a href="aboutme.html">The Artist</a>
+        <a href="index.html#work">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/sanfelicecaio/" rel="noopener">Instagram</a>
+      </div>
+    </nav>
+  </header>
+</noscript>
 
 <!-- ===== Main content ===== -->
 <main id="main">
@@ -64,11 +80,11 @@
     <nav class="gallery-categories" aria-label="Gallery categories">
       <ul class="gallery-category-list">
         <li class="gallery-category-item">
-          <h3 class="gallery-category-heading">
-            <a class="gallery-category-link" href="portraits.html" aria-current="page">
+          <span class="gallery-category-heading">
+            <a class="gallery-category-link" href="portraits.html" aria-current="true">
               <span class="asterisk" aria-hidden="true">✱</span><span>Portraits</span>
             </a>
-          </h3>
+          </span>
           <span class="gallery-category-separator" aria-hidden="true">·</span>
         </li>
         <li class="gallery-category-item">
@@ -160,6 +176,13 @@
 
 <!-- ===== Footer (components/footer.html) ===== -->
 <div id="site-footer"></div>
+<noscript>
+  <footer class="site-footer">
+    <div class="site-container">
+      <p class="footer-copyright"><a href="contact.html">Enquiries</a> · © 2026, Caio Sanfelice, all images are subjected to copyright</p>
+    </div>
+  </footer>
+</noscript>
 
 
 <!-- Shared navbar + footer -->
